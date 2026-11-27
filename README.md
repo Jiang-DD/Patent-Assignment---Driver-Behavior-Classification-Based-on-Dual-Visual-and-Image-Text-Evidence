@@ -25,9 +25,9 @@
 
 | 文件 | 说明 |
 |---|---|
-| `专利报告.pdf` | 说明书全文（技术领域、背景技术、发明内容、附图说明、具体实施方式，含附图 1–4） |
+| `代码与结果.zip` | 代码、训练权重、结果表与附图；解压后的目录结构、运行命令与复现口径见包内 `README.md` |
 
-压缩包内主要目录：`src/`（训练、证据提取、评估、绘图）、`models/best.pt`（第一支路权重）、`results/`（全部指标 CSV/JSON）、`figs/`（附图 1–4）、`data/fold_12.json`（司机划分）。
+说明书全文（含附图 1–4）未随仓库提供。压缩包内主要目录：`src/`（训练、证据提取、评估、绘图）、`models/best.pt`（第一支路权重）、`results/`（全部指标 CSV/JSON）、`figs/`（附图 1–4）、`data/fold_12.json`（司机划分）。
 
 ## 主要结果（测试集，自然操作点，%）
 
@@ -45,7 +45,7 @@
 ```bash
 pip install -r requirements.txt        # 依赖见压缩包内 requirements.txt
 # 先修改压缩包内 config.py 的 DATA_ROOT，指向数据集目录
-python src/train.py                    # 训练第一支路（约 25 分钟，RTX 5070 笔记本）
+python src/train.py                    # 训练第一支路（单卡约 25 分钟）
 python src/features.py --what cnn      # 骨干特征与 logits
 python src/features.py --what clip     # 图文嵌入与文本原型
 python src/evaluate_natural.py         # 本方法与消融评估
